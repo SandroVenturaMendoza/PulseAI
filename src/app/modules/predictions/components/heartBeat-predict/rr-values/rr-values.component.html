@@ -1,0 +1,22 @@
+<div class="rr-grid">
+  <div class="rr-item">
+    <label class="rr-label">RR_prev (s)</label>
+    <div class="rr-number-box" [class.rr-empty]="!rrPrev() || rrPrev() === '0'">
+      {{ rrPrev() && rrPrev() !== '0' ? rrPrev() : '-' }}
+    </div>
+  </div>
+
+  <div class="rr-item">
+    <label class="rr-label">RR_next (s)</label>
+    <div class="rr-number-box" [class.rr-empty]="!rrNext() || rrNext() === '0'">
+      {{ rrNext() && rrNext() !== '0' ? rrNext() : '-' }}
+    </div>
+  </div>
+
+  <div class="rr-item">
+    <label class="rr-label">RR_ratio</label>
+    <div class="rr-number-box" [class.rr-empty]="!rrRatio() || rrRatio() === '0'">
+      {{ rrRatio() && rrRatio() !== '0' ? rrRatio() : '-' }}
+    </div>
+  </div>
+</div>

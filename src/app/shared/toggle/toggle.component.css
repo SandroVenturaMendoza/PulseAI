@@ -1,0 +1,67 @@
+:host {
+  display: block;
+}
+
+/* Botón toggle de tema */
+.theme-toggle-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.theme-toggle-button:hover {
+  background: var(--accent);
+  border-color: var(--muted-foreground);
+}
+
+.theme-toggle-button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Iconos SVG */
+.icon {
+  width: 1.2rem;
+  height: 1.2rem;
+  display: block;
+  transition: transform 200ms ease, opacity 200ms ease;
+  transform-origin: center center;
+  stroke: currentColor;
+}
+
+/* Sol: visible por defecto */
+.sun {
+  transform: rotate(0deg) scale(1);
+  opacity: 1;
+}
+
+/* Luna: oculta por defecto */
+.moon {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  transform: rotate(90deg) scale(0);
+  opacity: 0;
+}
+
+/* Modo oscuro: invertir iconos */
+html.dark .sun {
+  transform: rotate(-90deg) scale(0);
+  opacity: 0;
+}
+
+html.dark .moon {
+  transform: rotate(0deg) scale(1);
+  opacity: 1;
+}

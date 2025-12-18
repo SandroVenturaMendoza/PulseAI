@@ -1,0 +1,39 @@
+:host {
+  display: block;
+}
+
+.chart-container {
+  margin-bottom: 0;
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--background);
+}
+
+.chart-container:last-child {
+  border-bottom: none;
+}
+
+.chart-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0 12px 0;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+.label-text {
+  font-weight: 500;
+}
+
+.label-class {
+  font-weight: 400;
+  color: var(--primary);
+}
+
+.beat-canvas {
+  width: 100% !important;
+  height: 500px !important;
+  display: block;
+  background: transparent;
+}

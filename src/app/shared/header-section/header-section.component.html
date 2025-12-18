@@ -1,0 +1,33 @@
+<header class="header">
+  <div class="header-container">
+    <div class="header-flex">
+      <a routerLink="/" class="header-logo-link">
+        <div class="header-logo-bg">
+          <!-- Lucide Activity Icon SVG -->
+          <svg
+            class="header-logo-icon"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            stroke="#fff"
+            fill="none"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="header-title">PulseAI</h1>
+          <p class="header-desc">Sistema de Predicción Cardíaca</p>
+        </div>
+      </a>
+      <nav class="header-nav">
+        <a routerLink="/" class="header-btn header-btn-ghost">Inicio</a>
+        <a routerLink="/predict" class="header-btn">Comenzar Análisis</a>
+        <app-toggle></app-toggle>
+      </nav>
+    </div>
+  </div>
+</header>

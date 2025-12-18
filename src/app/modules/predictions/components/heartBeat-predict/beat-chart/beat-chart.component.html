@@ -1,0 +1,7 @@
+<div class="chart-container">
+  <div class="chart-label">
+    <span class="label-text">{{ beatData().title }}</span>
+    <span class="label-class">Clase real: {{ beatData().className }}</span>
+  </div>
+  <canvas [id]="chartId()" class="beat-canvas"> </canvas>
+</div>

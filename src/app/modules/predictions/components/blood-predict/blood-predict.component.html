@@ -1,0 +1,241 @@
+<div class="blood-module-container">
+  <!-- Header del Módulo -->
+  <div class="module-header">
+    <h2 class="module-title">
+      <div class="title-icon">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+        </svg>
+      </div>
+      Módulo de Hematología
+    </h2>
+    <button (click)="onClose()" class="close-button">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </svg>
+      Cerrar módulo
+    </button>
+  </div>
+
+  <div class="main-grid">
+    <!-- PANEL IZQUIERDO: CONTROLES -->
+    <div class="controls-panel">
+      <div class="control-card">
+        <div class="card-header">
+          <h3>Configuración</h3>
+          <p>Dataset BloodMNIST (Test Set)</p>
+        </div>
+
+        <div class="card-body">
+          <div class="input-group">
+            <label>Índice de la muestra</label>
+            <div class="input-wrapper">
+              <input
+                type="number"
+                [ngModel]="selectedIndex()"
+                (ngModelChange)="selectedIndex.set($event)"
+                class="index-input"
+                [disabled]="loading()"
+              />
+              <button
+                (click)="randomizeIndex()"
+                class="random-button"
+                title="Aleatorio"
+                [disabled]="loading()"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+                  <path d="M3 9h18" />
+                  <path d="M3 15h18" />
+                  <path d="M9 3v18" />
+                  <path d="M15 3v18" />
+                </svg>
+              </button>
+            </div>
+            <p class="input-hint">Rango válido: 0 - 3420</p>
+          </div>
+
+          <button (click)="handlePredict()" [disabled]="loading()" class="analyze-button">
+            @if (loading()) {
+            <div class="loading-spinner"></div>
+            <span>Procesando...</span>
+            } @else {
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <span>Analizar Célula</span>
+            }
+          </button>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-row">
+          <span>Total Clases:</span>
+          <span class="info-value">8 tipos</span>
+        </div>
+        <div class="info-row">
+          <span>Resolución:</span>
+          <span class="info-value">28x28 px</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL DERECHO: RESULTADOS -->
+    <div class="results-panel">
+      <!-- Visor de Microscopio -->
+      <div class="microscope-viewer">
+        <div class="microscope-screen" [class.loading]="loading()">
+          @if (imageData() && !loading()) {
+          <canvas #cellCanvas class="cell-canvas"></canvas>
+          } @else {
+          <div class="placeholder-text">
+            {{ loading() ? 'Escaneando...' : 'Sin imagen cargada' }}
+          </div>
+          }
+
+          <!-- Línea de escaneo animada -->
+          @if (loading()) {
+          <div class="scan-line"></div>
+          }
+        </div>
+        <span class="viewer-label">Vista Microscópica</span>
+      </div>
+
+      <!-- Estadísticas y Barras -->
+      <div class="stats-panel">
+        @if (result()) {
+        <div class="stats-card">
+          <div class="diagnosis-header">
+            <span class="diagnosis-label">Diagnóstico IA</span>
+            <h2 class="diagnosis-title" [class.match]="isMatch">
+              {{ getLabelEsp(result()!.predicted_label) }}
+            </h2>
+            <span class="confidence-badge">
+              Confianza: {{ (maxConfidence * 100).toFixed(1) }}%
+            </span>
+          </div>
+
+          <div class="probabilities-section">
+            <h4 class="section-title">Distribución de Probabilidades</h4>
+            <div class="probabilities-list">
+              @for (item of getSortedProbs(); track item.key) {
+              <div class="probability-row">
+                <span class="prob-label">{{ getLabelEsp(item.key) }}</span>
+                <div class="prob-bar-container">
+                  <div
+                    class="prob-bar"
+                    [class.predicted]="item.key === result()!.predicted_label"
+                    [style.width.%]="item.value * 100"
+                  ></div>
+                </div>
+                <span class="prob-value">{{ (item.value * 100).toFixed(1) }}%</span>
+              </div>
+              }
+            </div>
+          </div>
+
+          <div class="comparison-footer">
+            <div class="comparison-item">
+              <div class="comparison-label">REAL</div>
+              <div class="comparison-value">{{ getLabelEsp(result()!.true_label) }}</div>
+            </div>
+            <div class="comparison-divider"></div>
+            <div class="comparison-item">
+              <div class="comparison-label">PREDICCIÓN</div>
+              <div class="comparison-value" [class.match]="isMatch" [class.mismatch]="!isMatch">
+                {{ getLabelEsp(result()!.predicted_label) }}
+              </div>
+            </div>
+          </div>
+        </div>
+        } @else {
+        <div class="empty-state">
+          Selecciona una muestra y pulsa "Analizar" para ver los resultados detallados.
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+<!-- Alerta sobre la interpretación de las predicciones -->
+<div class="prediction-alert">
+  <strong>Nota importante:</strong> Los resultados de la predicción son orientativos y no sustituyen la valoración médica profesional. Ante dudas, resultados inesperados o síntomas, consulte siempre con un especialista en hematología.
+</div>
+
+<!-- Secciones de resumen médico de tipos celulares (tarjetas estilo informe) -->
+<div class="cell-summary-sections-row">
+  <div class="cell-summary-section eritrocito">
+    <div class="cell-summary-title">Eritrocito</div>
+    <div class="cell-summary-desc">Célula encargada del transporte de oxígeno. Valores anómalos pueden indicar anemia o policitemia.</div>
+  </div>
+  <div class="cell-summary-section neutrofilo">
+    <div class="cell-summary-title">Neutrófilo</div>
+    <div class="cell-summary-desc">Defensa principal contra bacterias. Su aumento suele indicar infecciones agudas.</div>
+  </div>
+  <div class="cell-summary-section linfocito">
+    <div class="cell-summary-title">Linfocito</div>
+    <div class="cell-summary-desc">Célula del sistema inmune. Alteraciones pueden asociarse a infecciones virales o leucemias.</div>
+  </div>
+  <div class="cell-summary-section monocito">
+    <div class="cell-summary-title">Monocito</div>
+    <div class="cell-summary-desc">Participa en la defensa contra infecciones y en procesos inflamatorios crónicos.</div>
+  </div>
+  <div class="cell-summary-section eosinofilo">
+    <div class="cell-summary-title">Eosinófilo</div>
+    <div class="cell-summary-desc">Relacionado con alergias y defensa contra parásitos. Elevación puede indicar procesos alérgicos.</div>
+  </div>
+  <div class="cell-summary-section basofilo">
+    <div class="cell-summary-title">Basófilo</div>
+    <div class="cell-summary-desc">Participa en reacciones alérgicas y liberación de histamina. Raro en sangre periférica.</div>
+  </div>
+  <div class="cell-summary-section plaqueta">
+    <div class="cell-summary-title">Plaqueta</div>
+    <div class="cell-summary-desc">Fundamental en la coagulación sanguínea. Alteraciones pueden causar sangrados o trombosis.</div>
+  </div>
+  <div class="cell-summary-section inmadura">
+    <div class="cell-summary-title">Célula Inmadura</div>
+    <div class="cell-summary-desc">Presencia de células inmaduras puede indicar procesos hematológicos graves como leucemias.</div>
+  </div>
+</div>

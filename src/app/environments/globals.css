@@ -1,0 +1,130 @@
+/* Variables CSS personalizadas para tema médico con azul y magenta */
+/* Colores originales: #2563eb (azul) y #a21caf (magenta) */
+:root {
+  /* Colores base - Tema Claro */
+  --background: oklch(0.98 0.005 264);      /* #f8fafc */
+  --foreground: oklch(0.27 0.013 257);      /* #1e293b */
+  --card: oklch(1 0 0);                     /* #ffffff */
+  --card-foreground: oklch(0.27 0.013 257); /* #1e293b */
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.27 0.013 257);
+
+  /* Colores primarios - Azul #2563eb */
+  --primary: oklch(0.537 0.205 264.5);      /* #2563eb */
+  --primary-foreground: oklch(1 0 0);       /* #ffffff */
+  --primary-light: oklch(0.65 0.18 264.5);  /* versión clara */
+  --primary-dark: oklch(0.45 0.22 264.5);   /* #1d4ed8 */
+
+  /* Gradiente primario (azul a magenta) */
+  --primary-gradient: linear-gradient(135deg, oklch(0.537 0.205 264.5) 0%, oklch(0.544 0.227 328) 100%);
+
+  /* Colores secundarios - Gris claro */
+  --secondary: oklch(0.961 0.002 264);      /* #f1f5f9 */
+  --secondary-foreground: oklch(0.27 0.013 257);
+
+  /* Colores de acento - Magenta #a21caf */
+  --accent: oklch(0.544 0.227 328);         /* #a21caf */
+  --accent-foreground: oklch(1 0 0);
+  --accent-light: oklch(0.65 0.20 328);
+  --accent-dark: oklch(0.45 0.25 328);
+
+  /* Colores de estado */
+  --success: oklch(0.627 0.177 155);        /* verde */
+  --success-foreground: oklch(1 0 0);
+  --warning: oklch(0.750 0.154 69);         /* naranja */
+  --warning-foreground: oklch(0.15 0 0);
+  --error: oklch(0.577 0.245 27.325);       /* rojo */
+  --error-foreground: oklch(1 0 0);
+
+  /* Colores neutros */
+  --muted: oklch(0.961 0.002 264);          /* #f1f5f9 */
+  --muted-foreground: oklch(0.522 0.015 258); /* #64748b */
+  --border: oklch(0.899 0.003 264);         /* #e5e7eb */
+  --input: oklch(0.899 0.003 264);
+  --ring: oklch(0.537 0.205 264.5);         /* igual al primary */
+
+  /* Colores de gráficos */
+  --chart-1: oklch(0.537 0.205 264.5);      /* azul */
+  --chart-2: oklch(0.544 0.227 328);        /* magenta */
+  --chart-3: oklch(0.627 0.177 155);        /* verde */
+  --chart-4: oklch(0.750 0.154 69);         /* naranja */
+  --chart-5: oklch(0.677 0.198 299);        /* morado */
+
+  /* Variables específicas de la aplicación */
+  --prediction-bg: oklch(0.98 0.005 264);
+  --prediction-card: oklch(1 0 0);
+  --prediction-border: oklch(0.899 0.003 264);
+  --graph-bg: oklch(1 0 0);
+  --graph-line: oklch(0.537 0.205 264.5);
+
+  --radius: 0.75rem;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* Tema oscuro con colores ajustados */
+html.dark {
+  /* Colores base - Tema Oscuro */
+  --background: oklch(0.15 0.01 264);
+  --foreground: oklch(0.98 0 0);
+  --card: oklch(0.20 0.01 264);
+  --card-foreground: oklch(0.98 0 0);
+  --popover: oklch(0.18 0.01 264);
+  --popover-foreground: oklch(0.98 0 0);
+
+  /* Colores primarios - Azul más brillante para oscuro */
+  --primary: oklch(0.62 0.21 264.5);
+  --primary-foreground: oklch(0.98 0 0);
+  --primary-light: oklch(0.72 0.19 264.5);
+  --primary-dark: oklch(0.52 0.23 264.5);
+
+  /* Gradiente primario adaptado para oscuro */
+  --primary-gradient: linear-gradient(135deg, oklch(0.62 0.21 264.5) 0%, oklch(0.64 0.24 328) 100%);
+
+  /* Colores secundarios */
+  --secondary: oklch(0.25 0.02 264);
+  --secondary-foreground: oklch(0.98 0 0);
+
+  /* Colores de acento - Magenta más brillante */
+  --accent: oklch(0.64 0.24 328);
+  --accent-foreground: oklch(0.98 0 0);
+  --accent-light: oklch(0.74 0.22 328);
+  --accent-dark: oklch(0.54 0.26 328);
+
+  /* Colores de estado */
+  --success: oklch(0.67 0.19 155);
+  --success-foreground: oklch(0.98 0 0);
+  --warning: oklch(0.77 0.17 69);
+  --warning-foreground: oklch(0.15 0 0);
+  --error: oklch(0.63 0.26 27);
+  --error-foreground: oklch(0.98 0 0);
+
+  /* Colores neutros */
+  --muted: oklch(0.25 0.02 264);
+  --muted-foreground: oklch(0.60 0.02 258);
+  --border: oklch(0.30 0.02 264);
+  --input: oklch(0.30 0.02 264);
+  --ring: oklch(0.62 0.21 264.5);
+
+  /* Colores de gráficos */
+  --chart-1: oklch(0.62 0.21 264.5);
+  --chart-2: oklch(0.64 0.24 328);
+  --chart-3: oklch(0.67 0.19 155);
+  --chart-4: oklch(0.77 0.17 69);
+  --chart-5: oklch(0.70 0.21 299);
+
+  /* Variables específicas de la aplicación */
+  --prediction-bg: oklch(0.18 0.01 264);
+  --prediction-card: oklch(0.20 0.01 264);
+  --prediction-border: oklch(0.30 0.02 264);
+  --graph-bg: oklch(0.20 0.01 264);
+  --graph-line: oklch(0.62 0.21 264.5);
+
+  --radius: 0.75rem;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}

@@ -1,0 +1,229 @@
+/* Alerta de advertencia */
+.alert-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background: linear-gradient(90deg, #fffbe6 80%, #ffe0e0 100%);
+  border: 2.5px solid #eab308;
+  color: #b45309;
+  border-radius: 12px;
+  padding: 1.2rem 1.5rem 1.2rem 1.2rem;
+  margin-bottom: 2.5rem;
+  font-size: 1.13rem;
+  font-weight: 500;
+  box-shadow: 0 2px 12px 0 rgba(234,179,8,0.08);
+  max-width: 900px;
+}
+.alert-icon {
+  font-size: 2.1rem;
+  margin-right: 0.5rem;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 2px #eab30844);
+}
+.alert-text {
+  flex: 1;
+  line-height: 1.6;
+}
+:host {
+  display: flex;
+  flex: 1;
+}
+
+/* Container principal */
+.dashboard-container {
+  max-width: 72rem; /* 1152px */
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Header */
+.dashboard-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.version-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  background-color: oklch(0.92 0.05 264.5);
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  border: 1px solid oklch(0.85 0.08 264.5);
+}
+
+.dashboard-title {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  background: var(--primary-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.2;
+}
+
+.dashboard-subtitle {
+  color: var(--muted-foreground);
+  font-size: 1.125rem;
+  max-width: 42rem;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Grid de módulos */
+.modules-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  width: 100%;
+  max-width: 56rem;
+}
+
+@media (min-width: 768px) {
+  .modules-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Tarjetas de módulos */
+.module-card {
+  position: relative;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 2rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.module-card:hover {
+  transform: translateY(-0.25rem);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.module-card.ecg-card:hover {
+  border-color: var(--primary);
+}
+
+.module-card.blood-card:hover {
+  border-color: var(--accent);
+}
+
+/* Icono de fondo */
+.card-bg-icon {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 1rem;
+  opacity: 0.1;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.module-card:hover .card-bg-icon {
+  opacity: 0.2;
+}
+
+.ecg-card .card-bg-icon {
+  color: var(--primary);
+}
+
+.blood-card .card-bg-icon {
+  color: var(--accent);
+}
+
+/* Icono principal */
+.card-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.75rem;
+  background-color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  transition: all 0.3s;
+}
+
+.ecg-icon {
+  color: var(--primary);
+}
+
+.blood-icon {
+  color: var(--accent);
+}
+
+.ecg-card:hover .ecg-icon {
+  background-color: var(--primary);
+  color: white;
+}
+
+.blood-card:hover .blood-icon {
+  background-color: var(--accent);
+  color: white;
+}
+
+/* Título y descripción */
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--foreground);
+  margin-bottom: 0.5rem;
+}
+
+.card-description {
+  color: var(--muted-foreground);
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+/* Acción */
+.card-action {
+  display: flex;
+  align-items: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateX(-0.5rem);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.module-card:hover .card-action {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.ecg-card .card-action {
+  color: var(--primary);
+}
+
+.blood-card .card-action {
+  color: var(--accent);
+}
+
+.card-action svg {
+  margin-left: 0.25rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .dashboard-title {
+    font-size: 2rem;
+  }
+
+  .dashboard-subtitle {
+    font-size: 1rem;
+  }
+
+  .dashboard-container {
+    padding: 2rem 1rem;
+  }
+}

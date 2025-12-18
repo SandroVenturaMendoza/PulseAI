@@ -1,0 +1,16 @@
+:host {
+  display: block;
+}
+.main-footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 0 20px 0;
+  background: var(--card);
+  margin-top: auto;
+}
+.main-footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+  color: var(--muted-foreground);
+  font-size: 0.99rem;
+}

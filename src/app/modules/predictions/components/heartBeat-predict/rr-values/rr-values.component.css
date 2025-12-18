@@ -1,0 +1,57 @@
+:host {
+  display: block;
+}
+
+.rr-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 768px) {
+  .rr-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rr-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rr-label {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+
+.rr-number-box {
+  padding: 12px 16px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 1.125rem;
+  color: var(--foreground);
+  font-family: 'JetBrains Mono', monospace;
+  text-align: center;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+
+.rr-number-box.rr-empty {
+  color: var(--muted-foreground);
+  opacity: 0.5;
+}
+
+@media (max-width: 640px) {
+  .rr-number-box {
+    font-size: 1rem;
+    padding: 10px 12px;
+    min-height: 44px;
+  }
+}

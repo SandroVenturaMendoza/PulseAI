@@ -1,0 +1,236 @@
+<div class="predictv2-container">
+  <!-- Header del Módulo -->
+  <div class="module-header">
+    <h2 class="module-title">
+      <div class="title-icon">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M3 12h4l3-9 4 18 3-9h4" />
+        </svg>
+      </div>
+      Módulo de Arritmias
+    </h2>
+    <button (click)="onClose()" class="close-button">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </svg>
+      Cerrar módulo
+    </button>
+  </div>
+
+  <!-- Title Section -->
+  <div class="main-header">
+    <h1 class="main-title">Detección N vs V (MIT-BIH) — Selección por paciente y clase</h1>
+    <p class="main-instructions">
+      1. Elige paciente (registro MIT-BIH) y tipo de latido. 2. Carga un latido que cumpla ambos. 3.
+      Visualiza la señal ECG y valores RR. 4. Predice y verifica si fue correcto.
+    </p>
+  </div>
+
+  <!-- Controls Card -->
+  <div class="controls-card">
+    <div class="controls-wrapper">
+      <div class="control-item">
+        <label class="control-label">Paciente (registro)</label>
+        <select class="control-select" [(ngModel)]="selectedPatient">
+          @for (p of patients; track p) {
+          <option [value]="p">{{ p }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="control-item">
+        <label class="control-label">Tipo de latido</label>
+        <select class="control-select" [(ngModel)]="selectedBeatType">
+          @for (type of beatTypes; track type.value) {
+          <option [value]="type.value">{{ type.label }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="control-item threshold-control">
+        <div class="threshold-header-inline">
+          <label class="control-label">Umbral de decisión para V</label>
+          <div class="threshold-value-controls">
+            <span class="threshold-value">{{ threshold().toFixed(2) }}</span>
+            <button
+              type="button"
+              class="reset-btn"
+              (click)="resetThreshold()"
+              title="Resetear a 0.50"
+            >
+              ↻
+            </button>
+          </div>
+        </div>
+        <div class="slider-wrapper">
+          <div class="slider-track-container">
+            <div class="slider-track-bg"></div>
+            <div class="slider-track-progress" [style.width.%]="getSliderProgress()"></div>
+          </div>
+          <input
+            type="range"
+            class="threshold-slider"
+            [value]="threshold()"
+            min="0.05"
+            max="0.95"
+            step="0.01"
+            (input)="onThresholdChange($event)"
+          />
+          <div class="slider-labels">
+            <span>0.05</span>
+            <span>0.95</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Load Buttons -->
+    <div class="buttons-row">
+      <button type="button" class="load-btn" (click)="onLoadBeat()">
+        Cargar latido por paciente
+      </button>
+      <button
+        type="button"
+        class="load-btn load-btn-random"
+        (click)="onRandomBeat()"
+        [disabled]="isLoading()"
+      >
+        @if (isLoading()) {
+        <span class="loading-spinner"></span>
+        Cargando... } @else { Latido Aleatorio }
+      </button>
+    </div>
+  </div>
+
+  <!-- Charts Section -->
+  <div class="charts-container">
+    <div class="section-header">
+      <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path d="M3 3v18h18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <path
+          d="M18 17l-5-5-3 3-4-4"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <span>Señal ECG (360 muestras)</span>
+    </div>
+    <div class="charts-content">
+      @if (beatActual()) {
+      <div class="chart-single">
+        <app-beat-chart [beatData]="beatActual()!" [showAxis]="true"></app-beat-chart>
+      </div>
+      } @else {
+      <div class="charts-placeholder">
+        <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <rect x="3" y="3" width="18" height="18" rx="2" stroke-width="2" />
+          <circle cx="8.5" cy="8.5" r="1.5" fill="currentColor" />
+          <path
+            d="M21 15l-5-5L5 21"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <p class="placeholder-text">
+          Presiona "Latido Aleatorio" o selecciona un paciente y tipo de latido
+        </p>
+      </div>
+      }
+    </div>
+  </div>
+
+  <!-- Info Section -->
+  <div class="info-section">
+    <div class="section-label">Info del latido</div>
+    <div class="info-content">
+      <!-- Info Textbox -->
+      <div class="info-textbox">
+        @if (infoText()) {
+        {{ infoText() }}
+        }
+      </div>
+
+      <!-- RR Values Row -->
+      <app-rr-values
+        [rrPrev]="rrPrev() || '0'"
+        [rrNext]="rrNext() || '0'"
+        [rrRatio]="rrRatio() || '0'"
+      ></app-rr-values>
+
+      <!-- Predict Button -->
+      <button
+        type="button"
+        class="predict-btn"
+        [disabled]="isLoading() || !beatActual()"
+        (click)="onPredict()"
+      >
+        @if (isLoading()) {
+        <span class="loading-spinner"></span>
+        Prediciendo... } @else { Predecir latido CENTRAL (N/V) }
+      </button>
+    </div>
+  </div>
+
+  <!-- Result Section -->
+  <app-prediction-result
+    [isPredicted]="isPredicted()"
+    [isCorrect]="isCorrect()"
+  ></app-prediction-result>
+
+  <!-- Detail Section -->
+  <div class="detail-section">
+    <div class="section-label">Detalle</div>
+    <div class="detail-textbox">
+      @if (predictionDetail()) {
+      {{ predictionDetail() }}
+      }
+    </div>
+  </div>
+
+  <!-- Reporte Médico: Casos posibles -->
+  <div class="medical-report-grid">
+    <div class="report-block normal">
+      <div class="block-title">Latido Normal (N)</div>
+      <div class="block-desc">El sistema ha detectado un latido sin alteraciones significativas. Este resultado sugiere un ritmo cardíaco regular, pero no descarta otras condiciones. Se recomienda siempre la revisión médica.</div>
+    </div>
+    <div class="report-block ventricular">
+      <div class="block-title">Latido Ventricular (V)</div>
+      <div class="block-desc">Se ha identificado un latido ventricular prematuro o anómalo. Este hallazgo puede estar asociado a arritmias ventriculares, que requieren valoración clínica especializada.</div>
+    </div>
+    <div class="report-block dudosa">
+      <div class="block-title">Predicción dudosa o baja confianza</div>
+      <div class="block-desc">El sistema no puede determinar con certeza la clase del latido. En estos casos, es fundamental la interpretación por un cardiólogo y, si es necesario, la repetición del estudio.</div>
+    </div>
+    <div class="report-block error">
+      <div class="block-title">Error de señal o datos insuficientes</div>
+      <div class="block-desc">La calidad de la señal ECG no es adecuada para un diagnóstico confiable. Se recomienda verificar los electrodos, repetir la medición y consultar con un profesional.</div>
+    </div>
+    <div class="report-block advertencia">
+      <div class="block-title">Advertencia general</div>
+      <div class="block-desc">Todos los resultados generados por este sistema son orientativos y deben ser validados por un especialista en salud. No utilice este reporte como único criterio para decisiones clínicas.</div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,17 @@
+<div class="team-cards">
+  @for (member of members(); track $index) {
+  <div class="team-card">
+    <div class="team-card-inner">
+      <div class="team-avatar">
+        <span class="team-avatar-fallback team-avatar-fallback-gradient">{{
+          getInitials(member.name, member.surname)
+        }}</span>
+      </div>
+      <div>
+        <h3 class="team-member-name">{{ member.name + ' ' + member.surname }}</h3>
+        <p class="team-member-role">{{ member.role }}</p>
+      </div>
+    </div>
+  </div>
+  }
+</div>

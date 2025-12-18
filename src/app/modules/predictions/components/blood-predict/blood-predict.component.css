@@ -1,0 +1,684 @@
+/* Alerta informativa sobre predicciones */
+.prediction-alert {
+  background: linear-gradient(90deg, #fffbe6 80%, #ffe5d0 100%);
+  border: 2px solid #e0c98d;
+  color: #a86b00;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 1.1rem 1.5rem;
+  margin: 2.5rem auto 0 auto;
+  max-width: 60rem;
+  font-size: 1.08rem;
+  box-shadow: 0 2px 10px 0 rgba(0,0,0,0.07);
+  text-align: left;
+  letter-spacing: 0.01em;
+  display: block;
+}
+/* Secciones de resumen médico de tipos celulares */
+
+.cell-summary-sections-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.2rem;
+  justify-content: center;
+  margin: 2.5rem 0 2.5rem 0;
+}
+
+.cell-summary-section {
+  background: linear-gradient(135deg, #23232a 85%, #18181d 100%);
+  border: 1.5px solid #35353f;
+  border-radius: 12px;
+  margin: 0;
+  max-width: 22rem;
+  min-width: 240px;
+  box-shadow: 0 2px 8px 0 rgba(0,0,0,0.18);
+  padding: 1.2rem 1.5rem 1.1rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  animation: fadeInUp 0.7s cubic-bezier(.23,1.01,.32,1) both;
+  font-size: 1rem;
+}
+
+.cell-summary-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #f7f7f7;
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.01em;
+  text-align: left;
+}
+
+.cell-summary-desc {
+  color: #e0e0e0;
+  font-size: 0.98rem;
+  text-align: left;
+  line-height: 1.5;
+}
+
+.cell-summary-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #a86b00;
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.01em;
+  text-align: left;
+}
+
+.cell-summary-desc {
+  color: #5a4a1a;
+  font-size: 0.98rem;
+  text-align: left;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .cell-summary-section {
+    max-width: 100%;
+    min-width: 180px;
+    margin: 1.2rem auto 0 auto;
+    display: block;
+  }
+  .cell-summary-sections-row {
+    flex-direction: column;
+    gap: 1.2rem;
+    align-items: center;
+  }
+}
+
+.cell-summary-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 0.3rem;
+  letter-spacing: 0.01em;
+}
+
+.cell-summary-desc {
+  color: var(--muted-foreground);
+  font-size: 1rem;
+  text-align: justify;
+  line-height: 1.6;
+}
+
+/* Colores de acento por tipo celular */
+.cell-summary-section.eritrocito .cell-summary-title { color: #c0392b; }
+.cell-summary-section.linfocito .cell-summary-title { color: #2980b9; }
+.cell-summary-section.monocito .cell-summary-title { color: #27ae60; }
+.cell-summary-section.eosinofilo .cell-summary-title { color: #e67e22; }
+.cell-summary-section.basofilo .cell-summary-title { color: #8e44ad; }
+.cell-summary-section.neutrofilo .cell-summary-title { color: #34495e; }
+.cell-summary-section.plaqueta .cell-summary-title { color: #f1c40f; }
+.cell-summary-section.inmadura .cell-summary-title { color: #7f8c8d; }
+:host {
+  display: block;
+}
+
+/* Animaciones */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scan {
+  0% {
+    top: 0;
+  }
+  100% {
+    top: 100%;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Container principal */
+.blood-module-container {
+  width: 100%;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 2rem;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* Header del módulo */
+.module-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.module-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--foreground);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.title-icon {
+  padding: 0.5rem;
+  background-color: oklch(0.93 0.08 328);
+  color: var(--accent);
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close-button {
+  color: var(--muted-foreground);
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: color 0.2s;
+  padding: 0.5rem 1rem;
+}
+
+.close-button:hover {
+  color: var(--error);
+}
+
+/* Grid principal */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .main-grid {
+    grid-template-columns: repeat(12, 1fr);
+  }
+
+  .controls-panel {
+    grid-column: span 4;
+  }
+
+  .results-panel {
+    grid-column: span 8;
+  }
+}
+
+/* Panel de controles */
+.controls-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.control-card {
+  background-color: var(--muted);
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+}
+
+.card-header {
+  margin-bottom: 1.5rem;
+}
+
+.card-header h3 {
+  font-weight: 700;
+  color: var(--foreground);
+  margin: 0 0 0.25rem 0;
+  font-size: 1rem;
+}
+
+.card-header p {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  margin: 0;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--foreground);
+  margin-bottom: 0.5rem;
+}
+
+.input-wrapper {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.index-input {
+  flex: 1;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  border-radius: var(--radius);
+  padding: 0.625rem;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.index-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+.index-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.random-button {
+  padding: 0.625rem;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  color: var(--muted-foreground);
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.random-button:hover:not(:disabled) {
+  background-color: var(--muted);
+}
+
+.random-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.input-hint {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.analyze-button {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  color: white;
+  background-color: var(--primary);
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.analyze-button:hover:not(:disabled) {
+  background-color: var(--primary-dark);
+  transform: scale(1.02);
+}
+
+.analyze-button:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.analyze-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.loading-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.info-card {
+  background-color: oklch(0.93 0.05 264.5);
+  padding: 1rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid oklch(0.85 0.08 264.5);
+  font-size: 0.875rem;
+  color: oklch(0.40 0.15 264.5);
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+}
+
+.info-row:last-child {
+  margin-bottom: 0;
+}
+
+.info-value {
+  font-weight: 700;
+}
+
+/* Panel de resultados */
+.results-panel {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .results-panel {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .microscope-viewer {
+    grid-column: span 2;
+  }
+
+  .stats-panel {
+    grid-column: span 3;
+  }
+}
+
+/* Visor de microscopio */
+.microscope-viewer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.microscope-screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  background-color: var(--card);
+  border-radius: 1rem;
+  border: 4px solid var(--border);
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+html.dark .microscope-screen {
+  background-color: #000;
+}
+
+.microscope-screen.loading {
+  box-shadow: 0 0 0 4px oklch(0.64 0.24 328 / 0.5);
+}
+
+/* Canvas de imagen de célula */
+.cell-canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.cell-image {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, var(--accent-dark), var(--card));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.cell-glow {
+  position: absolute;
+  width: 8rem;
+  height: 8rem;
+  border-radius: 50%;
+  background-color: var(--accent);
+  filter: blur(60px);
+  opacity: 0.6;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.cell-core {
+  position: absolute;
+  width: 5rem;
+  height: 5rem;
+  border-radius: 50%;
+  background-color: oklch(0.75 0.15 328);
+  filter: blur(20px);
+  opacity: 0.8;
+}
+
+.placeholder-text {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  text-align: center;
+  padding: 1rem;
+}
+
+.scan-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background-color: var(--accent);
+  box-shadow: 0 0 15px oklch(0.64 0.24 328 / 0.8);
+  z-index: 10;
+  animation: scan 2s linear infinite;
+}
+
+.viewer-label {
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  font-family: 'Courier New', monospace;
+  color: var(--muted-foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Panel de estadísticas */
+.stats-card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.diagnosis-header {
+  text-align: center;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.5rem;
+}
+
+.diagnosis-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--muted-foreground);
+  letter-spacing: 0.05em;
+}
+
+.diagnosis-title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  margin: 0.5rem 0;
+  color: var(--foreground);
+}
+
+.diagnosis-title.match {
+  color: var(--success);
+}
+
+.confidence-badge {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  background-color: var(--muted);
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  border-radius: var(--radius-sm);
+  font-family: 'Courier New', monospace;
+}
+
+.probabilities-section {
+  flex: 1;
+}
+
+.section-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted-foreground);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.probabilities-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.probability-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.prob-label {
+  width: 5rem;
+  text-align: right;
+  color: var(--muted-foreground);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.prob-bar-container {
+  flex: 1;
+  height: 10px;
+  background-color: var(--muted);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.prob-bar {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.5s ease;
+  background-color: oklch(0.65 0.02 264);
+}
+
+.prob-bar.predicted {
+  background-color: var(--primary);
+}
+
+.prob-value {
+  width: 2.5rem;
+  font-size: 0.75rem;
+  font-family: 'Courier New', monospace;
+  color: var(--muted-foreground);
+}
+
+.comparison-footer {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  font-size: 0.75rem;
+}
+
+.comparison-item {
+  flex: 1;
+  text-align: center;
+}
+
+.comparison-divider {
+  width: 1px;
+  height: 2rem;
+  background-color: var(--border);
+}
+
+.comparison-label {
+  color: var(--muted-foreground);
+  margin-bottom: 0.25rem;
+}
+
+.comparison-value {
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.comparison-value.match {
+  color: var(--success);
+}
+
+.comparison-value.mismatch {
+  color: var(--error);
+}
+
+.empty-state {
+  height: 100%;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--muted);
+  border-radius: 1rem;
+  border: 2px dashed var(--border);
+  color: var(--muted-foreground);
+  font-size: 1rem;
+  font-style: normal;
+  padding: 3rem;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .module-title {
+    font-size: 1.25rem;
+  }
+
+  .close-button span {
+    display: none;
+  }
+}
